@@ -9,13 +9,6 @@
   list-style-type: none;
 }
 
-html,
-body {
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-}
-
 :root {
   --background-color: #0f0f0f;
   --card-color: #212121;
@@ -32,34 +25,57 @@ body {
 }
 
 body {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
   background: var(--background-color);
-  display: flex;
-  justify-content: center;
-  font-family: var(--font-family);
 }
 
 .to-do-app {
-  overflow-y: hidden;
-  max-height: 90vh;
-  border-radius: 8px;
-  width: 50%;
-  margin: 3.2rem auto;
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem;
-  background-color: var(--card-color);
+  // overflow-y: hidden;
+  // max-height: 90vh;
+  // border-radius: 8px;
+  // width: 50%;
+  // margin: 3.2rem auto;
+  // display: flex;
+  // flex-direction: column;
+  // padding: 1.5rem;
+  // background-color: var(--card-color);
 
-  h2 {
+  .header {
+    width: 94%;
+    margin: 2rem auto;
+    padding: 2rem 5rem;
     text-align: left;
+    border-radius: 1rem;
     color: var(--light-color);
-    margin-bottom: 2rem;
+    border: 1.5px solid var(--secondary-color);
   }
 
-  .input-section {
+  .main {
+    display: flex;
+    width: 94%;
+    margin: 2rem auto;
+  }
+
+  .enterTaskArea {
+    border: 1.5px solid var(--border-color);
+    padding: 1rem;
     margin-bottom: 2rem;
     display: flex;
-    border-radius: inherit;
+    flex-direction: column;
+    border-radius: 1rem;
     gap: 0.5rem;
+
+    .input-section {
+      display: flex;
+      flex-direction: row;
+      gap: 0.5rem;
+    }
 
     #add-task-btn,
     #task-input {
@@ -67,19 +83,11 @@ body {
       color: var(--light-color);
       outline: none;
       border: 1px solid var(--border-color);
-      border-radius: inherit;
+      border-radius: 1rem;
       background-color: transparent;
       color: var(--light-color);
-      font-family: var(--font-family);
-
-      &:focus {
-        outline: 1.2px solid var(--border-color);
-      }
     }
 
-    input {
-      flex: 1;
-    }
 
     input::placeholder {
       color: var(--theme-secondaryTextColor);
@@ -201,9 +209,9 @@ body {
   }
 }
 
-@media screen and (max-width: 480px) {
-  @include r.phone();
-}
-@media screen and (max-width: 768px) {
-  @include r.tablet();
-}
+// @media screen and (max-width: 480px) {
+//   @include r.phone();
+// }
+// @media screen and (max-width: 768px) {
+//   @include r.tablet();
+// }
