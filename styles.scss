@@ -53,13 +53,19 @@ body {
     text-align: left;
     border-radius: 1rem;
     color: var(--light-color);
-    border: 1.5px solid var(--secondary-color);
+    border: 1.5px solid var(--border-color);
   }
 
   .main {
     display: flex;
     width: 94%;
+    gap: 2rem;
     margin: 2rem auto;
+  }
+
+  .leftPanel {
+    display: flex;
+    flex-direction: column;
   }
 
   .enterTaskArea {
@@ -75,11 +81,12 @@ body {
       display: flex;
       flex-direction: row;
       gap: 0.5rem;
+      margin-bottom: 1rem;
     }
 
     #add-task-btn,
     #task-input {
-      padding: 1rem 2rem;
+      padding: 1rem;
       color: var(--light-color);
       outline: none;
       border: 1px solid var(--border-color);
@@ -88,123 +95,137 @@ body {
       color: var(--light-color);
     }
 
-
-    input::placeholder {
-      color: var(--theme-secondaryTextColor);
-    }
-
     #add-task-btn {
       cursor: pointer;
       display: flex;
       align-items: center;
-      transition: all 0.2s ease;
       justify-content: center;
-
-      &:hover {
-        transform: scale(1.01);
-        background-color: rgbs(var(--card-color), 0.5);
-      }
     }
+
     .fa-plus {
-      color: var(--light-color);
       font-size: 1.2rem;
       padding: 0 0.5rem;
     }
   }
 
-  .tasks-section {
+  .taskDetails #detailsTextArea {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1.5px solid var(--border-color);
+    background-color: transparent;
+    resize: none;
+    outline: none;
+    padding: 1rem;
+    color: var(--light-color);
+  }
+
+  .centerPanel {
+    border-radius: 1rem;
+    padding: 1rem;
+    border: 1.5px solid var(--border-color);
+    width: 50%;
+    max-height: 80vh;
+
+    h3 {
+      color: var(--light-color);
+      margin: 1rem;
+    }
+  }
+
+  .task-list {
+    width: 100%;
+    margin: 1rem auto;
+    max-height: 70vh;
     overflow-y: scroll;
     scrollbar-width: thin;
     scrollbar-color: var(--secondary-color) var(--background-color);
-    border-radius: inherit;
-    background-color: var(--background-color);
+  }
 
-    .task-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: var(--card-color);
-      padding: 1rem 2rem;
-      margin: 1.5rem;
-      border-radius: 5px;
-      color: var(--theme-secondaryTextColor);
+  .task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--card-color);
+    padding: 2rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    color: var(--theme-secondaryTextColor);
 
-      .task-item-left {
-        display: inherit;
-        gap: 1rem;
-      }
-
-      .toggleCheck {
-        margin-right: 0.8rem;
-        border-radius: 50%;
-        width: 1.2rem;
-        height: 1.2rem;
-        cursor: pointer;
-        background-color: transparent;
-        border: 2px solid var(--light-color);
-      }
-
-      .checked {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--light-color);
-        margin-right: 0.8rem;
-        padding: 2px;
-        background-color: var(--success-color);
-        border-radius: 50%;
-        border: none;
-        width: 1.2rem;
-        height: 1.2rem;
-        font-size: 1rem;
-        cursor: pointer;
-        position: relative;
-
-        &::before {
-          content: "\2713";
-          position: absolute;
-          font-weight: 900;
-        }
-      }
-
-      .strikethrough {
-        text-decoration: line-through;
-        color: var(--secondary-color);
-      }
-
-      .taskItemText {
-        cursor: pointer;
-      }
-
-      .task-item-right {
-        display: inherit;
-        gap: 2rem;
-      }
-
-      .updateBtn .fa-pen,
-      .deleteBtn .fa-trash {
-        color: var(--light-color);
-        cursor: pointer;
-      }
+    .task-item-left {
+      display: inherit;
+      gap: 1rem;
     }
 
-    .all-caught-up {
+    .toggleCheck {
+      margin-right: 0.8rem;
+      border-radius: 50%;
+      width: 1.2rem;
+      height: 1.2rem;
+      cursor: pointer;
+      background-color: transparent;
+      border: 2px solid var(--light-color);
+    }
+
+    .checked {
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      width: 300px;
-      height: 200px;
-      padding: 2rem;
-      margin: 2rem auto;
-      background-color: #6c757d;
-      border-radius: 8px;
-      display: none;
+      color: var(--light-color);
+      margin-right: 0.8rem;
+      padding: 2px;
+      background-color: var(--success-color);
+      border-radius: 50%;
+      border: none;
+      width: 1.2rem;
+      height: 1.2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      position: relative;
 
-      .fa-circle-check {
-        font-size: 3rem;
-        margin: 1rem 0;
+      &::before {
+        content: "\2713";
+        position: absolute;
+        font-weight: 900;
       }
+    }
+
+    .strikethrough {
+      text-decoration: line-through;
+      color: var(--secondary-color);
+    }
+
+    .taskItemText {
+      cursor: pointer;
+    }
+
+    .task-item-right {
+      display: inherit;
+      gap: 2rem;
+    }
+
+    .updateBtn .fa-pen,
+    .deleteBtn .fa-trash {
+      color: var(--light-color);
+      cursor: pointer;
+    }
+  }
+
+  .all-caught-up {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 300px;
+    height: 200px;
+    padding: 2rem;
+    margin: 2rem auto;
+    background-color: #6c757d;
+    border-radius: 8px;
+    display: none;
+
+    .fa-circle-check {
+      font-size: 3rem;
+      margin: 1rem 0;
     }
   }
 }

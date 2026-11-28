@@ -18,28 +18,40 @@
         <h2>My Task Manager</h2>
       </div>
       <div class="main">
-        <div class="enterTaskArea">
-          <div class="input-section">
-            <input
-              type="text"
-              id="task-input"
-              placeholder="Enter Task Title..."
-            />
-            <button type="button" id="add-task-btn">
-              <i class="fa-solid fa-plus"></i>Add Task
-            </button>
+        <div class="leftPanel">
+          <div class="enterTaskArea">
+            <div class="input-section">
+              <input
+                type="text"
+                id="task-input"
+                placeholder="Enter Task Title..."
+              />
+              <button type="button" id="add-task-btn">
+                <i class="fa-solid fa-plus"></i>Add Task
+              </button>
+            </div>
+            <div class="taskDetails">
+              <textarea
+                name="detailsTextArea"
+                id="detailsTextArea"
+                placeholder="Enter Task Details..."
+                rows="10"
+              ></textarea>
+            </div>
           </div>
-          <div class="taskDetails">
-            <textarea name="detailsTextArea" id="detailsTextArea"></textarea>
-          </div>
+          <!-- <div id="calendar"></div> -->
+        </div>
+        <div class="centerPanel">
+          <h3>
+            My To Dos
+          </h3>
+          <ul class="task-list">
+            Tasks will be listed here
+          </ul>
         </div>
       </div>
-      <!-- <div class="tasks-section">
-        <ul class="task-list">
-          Tasks will be listed here
-        </ul>
-      </div> -->
     </div>
     <script src="script.js"></script>
+    <script src="https://jsdelivr.net"></script>
   </body>
 </html>
